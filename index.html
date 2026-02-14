@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forever Paws | Custom Pet Necklaces</title>
+    <meta name="description" content="Custom Pet Necklaces - 50% OFF Limited Time. Free Shipping Worldwide.">
+    
+    <!-- ==========================================
+         1. 数据追踪代码 (Tracking Codes)
+         请将下方的 ID 替换为你自己的真实 ID
+         ========================================== -->
+    
+    <!-- Google Analytics 4 (GA4) -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-69GR9PEC9X"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script> -->
+
+    <!-- Meta Pixel Code (Facebook) -->
+    <!-- <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_PIXEL_ID_HERE');
+    fbq('track', 'PageView');
+    </script> -->
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- 核心变量 --- */
+        :root {
+            --primary: #c59d5f; 
+            --sale-red: #e63946;
+            --green-success: #27ae60;
+            --text-main: #222222;
+            --bg-color: #fcfbf9;
+            --whatsapp: #25D366;
+            --announcement-bg: #2d3436;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--text-main); background-color: var(--bg-color); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { max-width: 100%; display: block; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- 顶部通告栏 --- */
+        .announcement-bar { background: var(--announcement-bg); color: #fff; text-align: center; padding: 8px 0; font-size: 0.85rem; font-weight: 500; }
+
+        /* --- 导航栏 --- */
+        header { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 999; }
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); letter-spacing: 1px; }
+        .nav-menu { display: flex; gap: 20px; font-weight: 500; font-size: 0.9rem; }
+        .nav-menu a:hover { color: var(--primary); }
+        select#lang-select { padding: 5px; border-radius: 4px; border: 1px solid #ddd; font-size: 0.85rem; }
+
+        /* --- Trust Strip --- */
+        .trust-strip { background: #fdf6e9; padding: 12px 0; border-bottom: 1px solid #efe3d0; }
+        .trust-grid { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; text-align: center; font-size: 0.85rem; font-weight: 600; color: #555; }
+        .trust-item i { color: var(--primary); font-size: 1rem; margin-right: 5px; }
+
+        /* --- Hero Section --- */
+        .hero { 
+            height: 60vh; 
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1535930749574-1399327ce78f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1952&q=80');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: #fff;
+        }
+        .hero-content { max-width: 800px; padding: 20px; animation: fadeIn 1s; }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; line-height: 1.2; }
+        .cta-btn { 
+            display: inline-block; padding: 14px 40px; background: var(--sale-red); 
+            color: #fff; border-radius: 50px; font-weight: 700; text-transform: uppercase; 
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4); 
+        }
+        .cta-btn:hover { transform: translateY(-3px); background: #c92a35; }
+
+        /* --- Products Section --- */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; margin: 40px 0; }
+        .product-card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #eee; position: relative; transition: 0.3s; }
+        .product-card:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.1); transform: translateY(-5px); }
+        .sale-badge { 
+            position: absolute; top: 15px; left: 15px; background: var(--sale-red); color: white; 
+            padding: 4px 10px; border-radius: 4px; font-weight: 700; font-size: 0.8rem; z-index: 10;
+        }
+        .product-img { width: 100%; height: 280px; object-fit: cover; }
+        .product-info { padding: 20px; text-align: center; }
+        .product-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; min-height: 45px; display: flex; align-items: center; justify-content: center;}
+        .price-container { margin-bottom: 8px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .price-original { text-decoration: line-through; color: #999; font-size: 0.9rem; }
+        .price-current { color: var(--sale-red); font-weight: 800; font-size: 1.3rem; }
+        .shipping-info { color: var(--green-success); font-size: 0.8rem; font-weight: 600; margin-bottom: 15px; display: block; }
+        .btn-outline { border: 2px solid var(--primary); color: var(--primary); padding: 8px 25px; border-radius: 25px; font-weight: 600; background: transparent; cursor: pointer; transition: 0.3s; width: 100%; }
+        .btn-outline:hover { background: var(--primary); color: #fff; }
+
+        /* --- Enhanced Floating WhatsApp Widget --- */
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px; background-color: #25d366; color: #FFF;
+            border-radius: 50px; text-align: center; font-size: 32px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 2000; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;
+            text-decoration: none; transition: all 0.3s ease; animation: pulse-green 2s infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); background-color: #20b858; }
+        .wa-tooltip {
+            position: absolute; right: 70px; top: 15px; background: #333; color: #fff; padding: 5px 12px;
+            border-radius: 5px; font-size: 14px; white-space: nowrap; opacity: 0; visibility: hidden; transition: 0.3s; pointer-events: none;
+        }
+        .whatsapp-float:hover .wa-tooltip { opacity: 1; visibility: visible; right: 75px; }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); transform: scale(1); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); transform: scale(1.05); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); transform: scale(1); }
+        }
+
+        /* --- Process & Other Sections --- */
+        .process-section { background: #fff; padding: 60px 0; }
+        .process-steps { display: flex; justify-content: space-around; text-align: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; }
+        .step-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; max-width: 900px; margin: 30px auto; border-radius: 15px; overflow: hidden; background: #000; }
+        .video-container video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 30px; }
+        .review-card { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+        
+        /* --- Footer (Updated with Legal Links) --- */
+        footer { background: #222; color: #888; padding: 50px 0; text-align: center; font-size: 0.9rem; }
+        .footer-links { margin-bottom: 25px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .footer-links span { cursor: pointer; transition: 0.3s; border-bottom: 1px solid transparent; }
+        .footer-links span:hover { color: #fff; border-bottom: 1px solid #fff; }
+        .social-icons i { margin: 0 10px; cursor: pointer; font-size: 1.2rem; }
+
+        /* --- Customization Modal --- */
+        #modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 3000; justify-content: center; align-items: center; }
+        .modal-box { background: #fff; width: 90%; max-width: 450px; border-radius: 10px; padding: 30px; position: relative; }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; }
+        .btn-whatsapp-order { width: 100%; padding: 15px; background: var(--whatsapp); color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.1rem; }
+        
+        /* New Photo Instruction Box */
+        .photo-instruction {
+            background: #f8f9fa; border: 2px dashed #ddd; border-radius: 8px; padding: 20px; text-align: center; margin-top: 15px; color: #555;
+        }
+        .photo-instruction i { font-size: 2rem; color: var(--primary); margin-bottom: 10px; }
+        
+        /* --- Legal Modals --- */
+        .legal-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 4000; justify-content: center; align-items: center; }
+        .legal-content { background: #fff; width: 90%; max-width: 700px; height: 80vh; overflow-y: auto; padding: 40px; border-radius: 8px; position: relative; text-align: left; }
+        .close-legal { position: absolute; top: 15px; right: 25px; font-size: 2rem; cursor: pointer; font-weight: bold; }
+        .legal-body { margin-top: 20px; font-size: 0.95rem; line-height: 1.8; color: #444; }
+        .legal-body h3 { margin-top: 20px; margin-bottom: 10px; color: #222; }
+
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 26px; }
+            .wa-tooltip { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        🎉 <span data-i18n="top_bar">Today Only: Free Shipping + Gift Box Included!</span>
+    </div>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">Forever Paws</div>
+            <nav class="nav-menu">
+                <a href="#products" data-i18n="nav_products">Products</a>
+                <a href="#process" data-i18n="nav_process">How it Works</a>
+                <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
+            </nav>
+            <select id="lang-select" onchange="changeLanguage(this.value)">
+                <option value="en">🇺🇸 English</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="cn">🇨🇳 中文</option>
+                <option value="fr">🇫🇷 Français</option>
+                <option value="de">🇩🇪 Deutsch</option>
+                <option value="it">🇮🇹 Italiano</option>
+                <option value="pt">🇵🇹 Português</option>
+                <option value="ru">🇷🇺 Русский</option>
+                <option value="jp">🇯🇵 日本語</option>
+                <option value="kr">🇰🇷 한국어</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="trust-strip">
+        <div class="container trust-grid">
+            <div class="trust-item"><i class="fas fa-shipping-fast"></i> <span data-i18n="trust_free_ship">Free Worldwide Shipping</span></div>
+            <div class="trust-item"><i class="fas fa-stopwatch"></i> <span data-i18n="trust_limited">Limited Time Offer - 50% OFF</span></div>
+            <div class="trust-item"><i class="fas fa-gift"></i> <span data-i18n="trust_gift">Free Gift Box</span></div>
+            <div class="trust-item"><i class="fas fa-star"></i> <span data-i18n="trust_rating">Over 10,000+ Happy Parents</span></div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="hero_title">50% OFF - Keep Your Pet Close Forever</h1>
+            <p data-i18n="hero_subtitle">Custom handcrafted necklaces. Free Shipping ends soon.</p>
+            <a href="#products" class="cta-btn" data-i18n="hero_cta">Get Yours Now</a>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="container">
+            <div style="text-align: center; margin: 50px 0;">
+                <h2 data-i18n="products_title">Limited Time Sale</h2>
+                <p data-i18n="products_sub" style="color: var(--sale-red); font-weight: bold;">Ending Soon: 50% OFF + Free Shipping</p>
+            </div>
+            <div class="products-grid" id="product-list">
+                <!-- Products injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process-section">
+        <div class="container">
+            <h2 style="text-align: center;" data-i18n="process_title">How It Works</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-hand-pointer"></i></div>
+                    <h3 data-i18n="step1_title">1. Choose Style</h3>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-edit"></i></div>
+                    <h3 data-i18n="step2_title">2. Enter Name</h3>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fab fa-whatsapp"></i></div>
+                    <h3 data-i18n="step3_title">3. Send Photo in Chat</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="story" style="padding: 60px 0; background: #f9f9f9;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 20px;" data-i18n="story_title">Crafted with Love</h2>
+            <div class="video-container">
+                <video controls loop muted playsinline poster="https://images.pexels.com/videos/4057319/free-video-4057319.jpg">
+                    <source src="https://videos.pexels.com/video-files/4057319/4057319-sd_640_360_25fps.mp4" type="video/mp4">
+                </video>
+            </div>
+            <p style="text-align: center; max-width: 700px; margin: 30px auto;" data-i18n="story_text">We craft each piece to honor the unconditional love of your pet.</p>
+        </div>
+    </section>
+
+    <section id="reviews" style="padding: 60px 0;">
+        <div class="container">
+            <h2 style="text-align: center;" data-i18n="reviews_title">Happy Parents</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div style="color: #f1c40f; margin-bottom: 10px;">★★★★★</div>
+                    <p>"It looks exactly like my dog Max. Best purchase ever!"</p>
+                    <p style="margin-top: 10px; font-weight: bold; font-size: 0.9rem;">- Sarah M.</p>
+                </div>
+                <div class="review-card">
+                    <div style="color: #f1c40f; margin-bottom: 10px;">★★★★★</div>
+                    <p>"The gift box was a nice touch. My wife loved it."</p>
+                    <p style="margin-top: 10px; font-weight: bold; font-size: 0.9rem;">- James L.</p>
+                </div>
+                <div class="review-card">
+                    <div style="color: #f1c40f; margin-bottom: 10px;">★★★★★</div>
+                    <p>"Shipping was faster than expected. Great service."</p>
+                    <p style="margin-top: 10px; font-weight: bold; font-size: 0.9rem;">- Emily R.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with Legal Links -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <span onclick="openLegal('privacy')">Privacy Policy</span>
+                <span onclick="openLegal('terms')">Terms of Service</span>
+                <span onclick="openLegal('shipping')">Shipping Policy</span>
+                <span onclick="openLegal('refund')">Refund Policy</span>
+            </div>
+            <div class="social-icons">
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-tiktok"></i>
+            </div>
+            <p style="margin-top: 20px;">&copy; 2026 Forever Paws. <i class="fas fa-lock"></i> SSL Secure Checkout</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/8615001838848" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+        <span class="wa-tooltip" data-i18n="wa_tooltip">Need Help? Chat with us!</span>
+    </a>
+
+    <!-- Customization Modal (Updated Logic: No Upload) -->
+    <div id="modal">
+        <div class="modal-box">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title" style="margin-bottom: 20px;">Customize</h3>
+            
+            <label style="display:block; margin-bottom:5px; font-weight:bold;" data-i18n="lbl_pet_name">Pet's Name:</label>
+            <input type="text" id="pet-name" style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:5px;">
+
+            <!-- New Logic: Visual Instruction instead of Input -->
+            <label style="display:block; margin-bottom:5px; font-weight:bold;" data-i18n="lbl_photo_title">Photo:</label>
+            <div class="photo-instruction">
+                <i class="fas fa-camera"></i>
+                <p data-i18n="photo_instruction" style="font-size: 0.9rem; font-weight: 500;">
+                    No upload needed here.<br>
+                    <strong>Simply send your photo in the WhatsApp chat</strong> after clicking the button below.
+                </p>
+            </div>
+
+            <button class="btn-whatsapp-order" onclick="submitToWhatsApp()">
+                <i class="fab fa-whatsapp"></i> <span data-i18n="btn_whatsapp">Order Now (Free Shipping)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Legal Pages Modal -->
+    <div id="legal-modal" class="legal-modal">
+        <div class="legal-content">
+            <span class="close-legal" onclick="closeLegal()">&times;</span>
+            <h2 id="legal-title"></h2>
+            <div id="legal-body" class="legal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_PHONE = "8615001838848";
+
+        const products = [
+            { id: 1, name: "Classic Round Portrait", price: 29.99, originalPrice: 59.99, img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" },
+            { id: 2, name: "Heart Memory Pendant", price: 34.99, originalPrice: 69.99, img: "https://images.unsplash.com/photo-1599643478518-17488fbbcd75?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" },
+            { id: 3, name: "Full Body Cutout", price: 24.99, originalPrice: 49.99, img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" },
+            { id: 4, name: "Paw Print Engraved", price: 27.99, originalPrice: 55.99, img: "https://images.unsplash.com/photo-1602121971430-8041c29e1628?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        /* --- 10 Languages Dictionary (Updated with new logic) --- */
+        const translations = {
+            en: {
+                top_bar: "Today Only: Free Shipping + Gift Box Included!",
+                nav_products: "Products", nav_process: "How it Works", nav_reviews: "Reviews",
+                trust_free_ship: "Free Worldwide Shipping", trust_limited: "Limited Time - 50% OFF", trust_gift: "Free Gift Box", trust_rating: "10k+ Happy Parents",
+                hero_title: "50% OFF - Keep Your Pet Close Forever", hero_subtitle: "Custom handcrafted necklaces. Free Shipping ends soon.", hero_cta: "Get Yours Now",
+                products_title: "Limited Time Sale", products_sub: "Ending Soon: 50% OFF + Free Shipping",
+                lbl_free_shipping: "Free Shipping", btn_customize: "Customize - 50% OFF",
+                lbl_pet_name: "Pet's Name:", lbl_photo_title: "Photo:", 
+                photo_instruction: "No upload needed here.<br>Simply send your photo in the WhatsApp chat after clicking the button.",
+                btn_whatsapp: "Order Now (Free Shipping)",
+                process_title: "How It Works", step1_title: "1. Choose Style", step2_title: "2. Enter Name", step3_title: "3. Send Photo in Chat",
+                story_title: "Crafted with Love", story_text: "We craft each piece to honor the unconditional love of your pet.",
+                reviews_title: "Happy Parents", wa_tooltip: "Need Help? Chat with us!"
+            },
+            cn: {
+                top_bar: "仅限今日：全球包邮 + 赠送精美礼盒！",
+                nav_products: "产品", nav_process: "流程", nav_reviews: "评价",
+                trust_free_ship: "全球免费包邮", trust_limited: "限时五折特惠", trust_gift: "赠送礼品盒", trust_rating: "万名客户好评",
+                hero_title: "限时五折 - 将爱永远珍藏", hero_subtitle: "纯手工定制。限时包邮活动即将结束。", hero_cta: "立即抢购",
+                products_title: "限时特卖", products_sub: "五折特惠 + 免邮费 (即将结束)",
+                lbl_free_shipping: "包邮", btn_customize: "定制 (省50%)",
+                lbl_pet_name: "宠物名字:", lbl_photo_title: "照片:", 
+                photo_instruction: "此处无需上传。<br>点击下方按钮后，直接在 WhatsApp 聊天框发送照片即可。",
+                btn_whatsapp: "立即下单 (免运费)",
+                process_title: "定制流程", step1_title: "1. 选择款式", step2_title: "2. 输入名字", step3_title: "3. WhatsApp发送照片",
+                story_title: "用心打造", story_text: "我们用心打造每一件饰品，纪念这份无条件的爱。",
+                reviews_title: "客户反馈", wa_tooltip: "需要帮助？联系我们！"
+            },
+            es: {
+                top_bar: "Solo Hoy: ¡Envío Gratis + Caja de Regalo!",
+                nav_products: "Productos", nav_process: "Proceso", nav_reviews: "Reseñas",
+                trust_free_ship: "Envío Gratis Mundial", trust_limited: "Oferta -50%", trust_gift: "Caja de Regalo", trust_rating: "10k+ Clientes",
+                hero_title: "50% OFF - Tu Mascota Siempre Contigo", hero_subtitle: "Envío gratis termina pronto.", hero_cta: "Comprar Ahora",
+                products_title: "Oferta Limitada", products_sub: "Termina pronto: 50% OFF + Envío Gratis",
+                lbl_free_shipping: "Envío Gratis", btn_customize: "Personalizar -50%",
+                lbl_pet_name: "Nombre:", lbl_photo_title: "Foto:",
+                photo_instruction: "No necesitas subirla aquí.<br>Simplemente envía la foto en el chat de WhatsApp.",
+                btn_whatsapp: "Pedir Ahora (Envío Gratis)",
+                process_title: "Cómo Funciona", step1_title: "1. Elige Estilo", step2_title: "2. Escribe Nombre", step3_title: "3. Envía foto al chat",
+                story_title: "Hecho con Amor", story_text: "Creamos cada pieza con amor.",
+                reviews_title: "Clientes Felices", wa_tooltip: "¿Ayuda? ¡Chatea con nosotros!"
+            },
+            fr: {
+                top_bar: "Aujourd'hui seulement : Livraison gratuite + Boîte cadeau !",
+                nav_products: "Produits", nav_process: "Comment ça marche", nav_reviews: "Avis",
+                trust_free_ship: "Livraison gratuite", trust_limited: "Offre -50%", trust_gift: "Boîte cadeau offerte", trust_rating: "10k+ Clients",
+                hero_title: "50% DE RÉDUCTION - Gardez votre animal près de vous", hero_subtitle: "Colliers faits main. Livraison gratuite.", hero_cta: "Profiter de l'offre",
+                products_title: "Vente Flash", products_sub: "Bientôt fini : -50% + Livraison Gratuite",
+                lbl_free_shipping: "Livraison Gratuite", btn_customize: "Personnaliser (-50%)",
+                lbl_pet_name: "Nom de l'animal :", lbl_photo_title: "Photo :",
+                photo_instruction: "Pas de téléchargement nécessaire.<br>Envoyez simplement votre photo dans le chat WhatsApp.",
+                btn_whatsapp: "Commander (Livraison Gratuite)",
+                process_title: "Fonctionnement", step1_title: "1. Choisir le style", step2_title: "2. Entrer le nom", step3_title: "3. Envoyer la photo",
+                story_title: "Fait avec amour", story_text: "Nous créons chaque pièce pour honorer votre animal.",
+                reviews_title: "Avis Clients", wa_tooltip: "Besoin d'aide ?"
+            },
+            de: {
+                top_bar: "Nur heute: Kostenloser Versand + Geschenkbox!",
+                nav_products: "Produkte", nav_process: "Ablauf", nav_reviews: "Bewertungen",
+                trust_free_ship: "Kostenloser Versand", trust_limited: "Angebot -50%", trust_gift: "Geschenkbox Gratis", trust_rating: "10k+ Kunden",
+                hero_title: "50% RABATT - Ihr Haustier immer dabei", hero_subtitle: "Handgefertigt. Kostenloser Versand endet bald.", hero_cta: "Jetzt Kaufen",
+                products_title: "Begrenztes Angebot", products_sub: "Endet bald: 50% Rabatt + Gratis Versand",
+                lbl_free_shipping: "Gratis Versand", btn_customize: "Anpassen (-50%)",
+                lbl_pet_name: "Name des Haustiers:", lbl_photo_title: "Foto:",
+                photo_instruction: "Kein Upload nötig.<br>Senden Sie Ihr Foto einfach im WhatsApp-Chat.",
+                btn_whatsapp: "Bestellen (Gratis Versand)",
+                process_title: "Wie es funktioniert", step1_title: "1. Stil wählen", step2_title: "2. Name eingeben", step3_title: "3. Foto senden",
+                story_title: "Mit Liebe gemacht", story_text: "Jedes Stück ehrt die Liebe zu Ihrem Haustier.",
+                reviews_title: "Kundenmeinungen", wa_tooltip: "Brauchen Sie Hilfe?"
+            },
+            it: {
+                top_bar: "Solo oggi: Spedizione gratuita + Confezione regalo!",
+                nav_products: "Prodotti", nav_process: "Come funziona", nav_reviews: "Recensioni",
+                trust_free_ship: "Spedizione Gratuita", trust_limited: "Offerta -50%", trust_gift: "Scatola Regalo", trust_rating: "10k+ Clienti",
+                hero_title: "50% DI SCONTO - Il tuo animale sempre con te", hero_subtitle: "Fatto a mano. Spedizione gratuita.", hero_cta: "Acquista Ora",
+                products_title: "Offerta Limitata", products_sub: "Termina presto: -50% + Spedizione Gratis",
+                lbl_free_shipping: "Spedizione Gratis", btn_customize: "Personalizza (-50%)",
+                lbl_pet_name: "Nome animale:", lbl_photo_title: "Foto:",
+                photo_instruction: "Nessun caricamento necessario.<br>Invia semplicemente la tua foto nella chat di WhatsApp.",
+                btn_whatsapp: "Ordina su WhatsApp",
+                process_title: "Come Funziona", step1_title: "1. Scegli Stile", step2_title: "2. Inserisci Nome", step3_title: "3. Invia Foto",
+                story_title: "Fatto con Amore", story_text: "Creiamo ogni pezzo con amore.",
+                reviews_title: "Recensioni", wa_tooltip: "Serve aiuto?"
+            },
+            pt: {
+                top_bar: "Só hoje: Frete Grátis + Caixa de Presente!",
+                nav_products: "Produtos", nav_process: "Como funciona", nav_reviews: "Avaliações",
+                trust_free_ship: "Frete Grátis", trust_limited: "Oferta -50%", trust_gift: "Caixa Presente", trust_rating: "10k+ Clientes",
+                hero_title: "50% OFF - Seu pet sempre perto", hero_subtitle: "Feito à mão. Frete grátis por tempo limitado.", hero_cta: "Comprar Agora",
+                products_title: "Oferta Limitada", products_sub: "Acaba logo: 50% OFF + Frete Grátis",
+                lbl_free_shipping: "Frete Grátis", btn_customize: "Personalizar (-50%)",
+                lbl_pet_name: "Nome do pet:", lbl_photo_title: "Foto:",
+                photo_instruction: "Não é necessário enviar aqui.<br>Envie sua foto no chat do WhatsApp.",
+                btn_whatsapp: "Pedir no WhatsApp",
+                process_title: "Como Funciona", step1_title: "1. Escolha o Estilo", step2_title: "2. Digite o Nome", step3_title: "3. Envie a Foto",
+                story_title: "Feito com Amor", story_text: "Honramos o amor pelo seu pet.",
+                reviews_title: "Avaliações", wa_tooltip: "Precisa de ajuda?"
+            },
+            ru: {
+                top_bar: "Только сегодня: Бесплатная доставка + Подарочная коробка!",
+                nav_products: "Каталог", nav_process: "Как это работает", nav_reviews: "Отзывы",
+                trust_free_ship: "Бесплатная доставка", trust_limited: "Скидка 50%", trust_gift: "Подарочная коробка", trust_rating: "10k+ клиентов",
+                hero_title: "Скидка 50% - Ваш питомец всегда рядом", hero_subtitle: "Ручная работа. Бесплатная доставка.", hero_cta: "Купить сейчас",
+                products_title: "Распродажа", products_sub: "Скоро закончится: -50% + Бесплатно",
+                lbl_free_shipping: "Бесплатная доставка", btn_customize: "Заказать (-50%)",
+                lbl_pet_name: "Имя питомца:", lbl_photo_title: "Фото:",
+                photo_instruction: "Загрузка не требуется.<br>Просто отправьте фото в чате WhatsApp.",
+                btn_whatsapp: "Заказать в WhatsApp",
+                process_title: "Как заказать", step1_title: "1. Выберите стиль", step2_title: "2. Введите имя", step3_title: "3. Отправьте фото",
+                story_title: "Сделано с любовью", story_text: "Мы создаем каждое украшение с любовью.",
+                reviews_title: "Отзывы", wa_tooltip: "Нужна помощь?"
+            },
+            jp: {
+                top_bar: "本日限定：送料無料 + ギフトボックス付き！",
+                nav_products: "商品一覧", nav_process: "注文方法", nav_reviews: "お客様の声",
+                trust_free_ship: "全世界送料無料", trust_limited: "期間限定 50%OFF", trust_gift: "ギフトボックス無料", trust_rating: "1万人以上の高評価",
+                hero_title: "50%OFF - 愛するペットをいつも胸に", hero_subtitle: "手作りカスタムネックレス。送料無料キャンペーン中。", hero_cta: "今すぐ購入",
+                products_title: "期間限定セール", products_sub: "まもなく終了：50%OFF + 送料無料",
+                lbl_free_shipping: "送料無料", btn_customize: "カスタマイズ (-50%)",
+                lbl_pet_name: "ペットの名前:", lbl_photo_title: "写真:",
+                photo_instruction: "アップロードは不要です。<br>次のWhatsAppチャットで写真を送信してください。",
+                btn_whatsapp: "WhatsAppで注文 (送料無料)",
+                process_title: "ご注文の流れ", step1_title: "1. スタイル選択", step2_title: "2. 名前を入力", step3_title: "3. 写真を送信",
+                story_title: "心を込めて", story_text: "ペットへの無償の愛を形にします。",
+                reviews_title: "お客様の声", wa_tooltip: "お問い合わせ"
+            },
+            kr: {
+                top_bar: "오늘만: 무료 배송 + 선물 상자 포함!",
+                nav_products: "제품", nav_process: "주문 방법", nav_reviews: "후기",
+                trust_free_ship: "전 세계 무료 배송", trust_limited: "기간 한정 50% 할인", trust_gift: "무료 선물 상자", trust_rating: "1만 명 이상의 고객",
+                hero_title: "50% 할인 - 소중한 반려동물과 영원히", hero_subtitle: "핸드메이드 맞춤 목걸이. 무료 배송 마감 임박.", hero_cta: "지금 구매하기",
+                products_title: "한정 세일", products_sub: "곧 종료: 50% 할인 + 무료 배송",
+                lbl_free_shipping: "무료 배송", btn_customize: "주문 제작 (-50%)",
+                lbl_pet_name: "반려동물 이름:", lbl_photo_title: "사진:",
+                photo_instruction: "업로드가 필요 없습니다.<br>WhatsApp 채팅에서 사진을 바로 전송하세요.",
+                btn_whatsapp: "WhatsApp으로 주문 (무료 배송)",
+                process_title: "주문 방법", step1_title: "1. 스타일 선택", step2_title: "2. 이름 입력", step3_title: "3. 사진 전송",
+                story_title: "정성을 담아", story_text: "반려동물에 대한 사랑을 담아 제작합니다.",
+                reviews_title: "고객 후기", wa_tooltip: "도움이 필요하세요?"
+            }
+        };
+
+        let currentProduct = "";
+        let currentPrice = 0;
+
+        // Render Products with Logic
+        function renderProducts() {
+            const list = document.getElementById('product-list');
+            list.innerHTML = products.map(p => {
+                const discount = Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100);
+                return `
+                <div class="product-card">
+                    <div class="sale-badge">SAVE ${discount}%</div>
+                    <img src="${p.img}" alt="${p.name}" class="product-img">
+                    <div class="product-info">
+                        <div class="product-title">${p.name}</div>
+                        <div class="price-container">
+                            <span class="price-original">$${p.originalPrice}</span>
+                            <span class="price-current">$${p.price}</span>
+                        </div>
+                        <div class="shipping-info">
+                            <i class="fas fa-truck"></i> <span data-i18n="lbl_free_shipping">Free Shipping</span>
+                        </div>
+                        <button class="btn-outline" onclick="openModal('${p.name}', ${p.price})" data-i18n="btn_customize">Customize</button>
+                    </div>
+                </div>
+            `}).join('');
+            
+            changeLanguage(document.getElementById('lang-select').value);
+        }
+
+        // Modal Logic
+        function openModal(name, price) {
+            currentProduct = name;
+            currentPrice = price;
+            document.getElementById('modal-title').innerText = name;
+            document.getElementById('modal').style.display = 'flex';
+            
+            // Track AddToCart / InitiateCheckout Event
+            if(typeof fbq !== 'undefined') fbq('track', 'InitiateCheckout');
+        }
+
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+        
+        // WhatsApp Logic (Modified: Removes File Logic)
+        function submitToWhatsApp() {
+            const name = document.getElementById('pet-name').value;
+            if(!name) { alert("Please enter name"); return; }
+            
+            const msg = `Hi! I want the Limited Time Offer (50% OFF):\n\nProduct: ${currentProduct}\nDiscount Price: $${currentPrice} (Free Shipping)\nPet Name: ${name}\n\n(I will send the photo in this chat now)`;
+            
+            // Track Purchase (Simulated)
+            if(typeof fbq !== 'undefined') fbq('track', 'Purchase', {value: currentPrice, currency: 'USD'});
+            if(typeof gtag !== 'undefined') gtag('event', 'purchase', {'value': currentPrice, 'currency': 'USD'});
+
+            window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+            closeModal();
+        }
+
+        function changeLanguage(lang) {
+            const t = translations[lang] || translations['en'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if(t[key]) {
+                    el.innerHTML = t[key]; // Use innerHTML to allow <br> tags
+                }
+            });
+        }
+
+        // Legal Modal Logic
+        const legalTexts = {
+            privacy: { title: "Privacy Policy", body: "<h3>1. Information We Collect</h3><p>We collect information you provide directly to us when you make a purchase, such as your name and phone number for WhatsApp communication.</p><h3>2. How We Use Information</h3><p>We use your information to fulfill your order and provide customer support.</p><h3>3. Data Security</h3><p>We implement reasonable security measures to protect your information.</p>" },
+            terms: { title: "Terms of Service", body: "<h3>1. Acceptance of Terms</h3><p>By accessing this website, you agree to be bound by these Terms of Service.</p><h3>2. Custom Products</h3><p>Since our products are personalized, please ensure all details (spelling, photos) are correct before confirming on WhatsApp.</p>" },
+            shipping: { title: "Shipping Policy", body: "<h3>Processing Time</h3><p>All items are made-to-order. Production time is 3-5 business days.</p><h3>Shipping Time</h3><p>Standard international shipping takes 7-12 business days.</p>" },
+            refund: { title: "Refund Policy", body: "<h3>Custom Items</h3><p>Due to the personalized nature of our products, we cannot accept returns unless the item is defective or damaged upon arrival.</p><h3>Damaged Items</h3><p>If your item arrives damaged, please send us a photo on WhatsApp within 48 hours for a free replacement.</p>" }
+        };
+
+        function openLegal(type) {
+            document.getElementById('legal-title').innerText = legalTexts[type].title;
+            document.getElementById('legal-body').innerHTML = legalTexts[type].body;
+            document.getElementById('legal-modal').style.display = 'flex';
+        }
+
+        function closeLegal() {
+            document.getElementById('legal-modal').style.display = 'none';
+        }
+
+        window.onload = renderProducts;
+        window.onclick = e => { 
+            if(e.target == document.getElementById('modal')) closeModal(); 
+            if(e.target == document.getElementById('legal-modal')) closeLegal(); 
+        }
+
+    </script>
+</body>
+</html>
